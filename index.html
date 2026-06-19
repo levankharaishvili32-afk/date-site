@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will you go on a date with me? 🥺</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --pink: #ff8fb1;
+      --soft-pink: #ffd6e8;
+      --lilac: #c8a2ff;
+      --deep: #6d3b6b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      overflow: hidden;
+      color: var(--deep);
+      background: linear-gradient(135deg, #ffe1ef 0%, #ffd6e8 35%, #e9d6ff 70%, #d8c4ff 100%);
+      position: relative;
+    }
+
+    /* ---------- Floating hearts in the background ---------- */
+    .bg-hearts {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-hearts span {
+      position: absolute;
+      bottom: -40px;
+      font-size: 24px;
+      opacity: 0.5;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.6; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ---------- Main card ---------- */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
+      width: 100%;
+    }
+
+    .question {
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 24px;
+      text-shadow: 0 4px 18px rgba(255, 143, 177, 0.35);
+      animation: popIn 0.6s ease;
+    }
+
+    /* Cute hamster on the first (question) page */
+    .hamster {
+      width: clamp(150px, 40vw, 220px);
+      height: auto;
+      margin: 0 auto 32px;
+      display: block;
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(255, 111, 165, 0.35);
+      animation: popIn 0.6s ease, bob 2.4s ease-in-out infinite 0.6s;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+
+    .buttons {
+      position: relative;
+      display: flex;
+      gap: 22px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      min-height: 90px;
+    }
+
+    button {
+      font-family: inherit;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      padding: 16px 40px;
+      font-size: 1.1rem;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff6fa5, #ff97c3);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(255, 111, 165, 0.45);
+    }
+    #yesBtn:hover { transform: translateY(-2px) scale(1.05); }
+
+    #noBtn {
+      background: #fff;
+      color: var(--deep);
+      box-shadow: 0 6px 16px rgba(109, 59, 107, 0.15);
+    }
+
+    /* When the No button starts fleeing it becomes absolutely positioned */
+    #noBtn.fleeing {
+      position: fixed;
+      z-index: 5;
+    }
+
+    /* ---------- Result (photo) screen ---------- */
+    .result {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+    }
+    .result.show { display: flex; animation: popIn 0.6s ease; }
+
+    .result h1 {
+      font-size: clamp(1.6rem, 5vw, 2.8rem);
+      font-weight: 700;
+      text-shadow: 0 4px 18px rgba(255, 143, 177, 0.35);
+    }
+
+    .photo-frame {
+      /* Responsive photo: never overflows the screen */
+      max-width: 90%;
+      max-height: 70vh;
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(109, 59, 107, 0.35);
+      object-fit: cover;
+      animation: zoomIn 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes popIn {
+      0%   { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1);   opacity: 1; }
+    }
+    @keyframes zoomIn {
+      0%   { transform: scale(0.4); opacity: 0; }
+      60%  { transform: scale(1.04); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ---------- Confetti / hearts burst layer ---------- */
+    .celebrate {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      overflow: hidden;
+    }
+    .celebrate span {
+      position: absolute;
+      top: -30px;
+      font-size: 22px;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0.9; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Gentle floating hearts background -->
+  <div class="bg-hearts" id="bgHearts"></div>
+
+  <div class="container">
+    <!-- Question + buttons -->
+    <div id="ask">
+      <div class="question">Will you go on a date with me? 🥺</div>
+      <!-- Cute hamster shown on the first page -->
+      <img class="hamster" src="hamster.jpg" alt="Sad hamster with a bow 🎀" />
+      <div class="buttons" id="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+      </div>
+    </div>
+
+    <!-- Result screen (hidden until Yes) -->
+    <div class="result" id="result">
+      <h1>Yay! 💖</h1>
+
+      <!-- ============================================================= -->
+      <!-- 📸  შეცვალე ფოტოს ფაილის სახელი აქ — დადე her-photo.jpg       -->
+      <!--     იმავე საქაღალდეში, სადაც index.html-ია.                   -->
+      <!--     (Change the photo filename below to your photo's name.)   -->
+      <!-- ============================================================= -->
+      <img class="photo-frame" src="her-photo.jpg" alt="A special photo 💖" />
+    </div>
+  </div>
+
+  <!-- Celebration burst layer -->
+  <div class="celebrate" id="celebrate"></div>
+
+  <script>
+    /* ---------- Background floating hearts ---------- */
+    (function createBgHearts() {
+      const layer = document.getElementById('bgHearts');
+      const emojis = ['💕', '💗', '💖', '💝', '🩷'];
+      for (let i = 0; i < 18; i++) {
+        const h = document.createElement('span');
+        h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        h.style.left = Math.random() * 100 + 'vw';
+        h.style.fontSize = (16 + Math.random() * 26) + 'px';
+        h.style.animationDuration = (7 + Math.random() * 9) + 's';
+        h.style.animationDelay = (Math.random() * 8) + 's';
+        layer.appendChild(h);
+      }
+    })();
+
+    /* ---------- The runaway "No" button ---------- */
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    let noScale = 1;
+    let yesScale = 1;
+
+    function dodge() {
+      // Turn the button into a free-floating element on first dodge
+      noBtn.classList.add('fleeing');
+
+      const btnW = noBtn.offsetWidth;
+      const btnH = noBtn.offsetHeight;
+      const maxX = window.innerWidth - btnW - 20;
+      const maxY = window.innerHeight - btnH - 20;
+
+      const x = Math.max(10, Math.random() * maxX);
+      const y = Math.max(10, Math.random() * maxY);
+
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+
+      // No shrinks, Yes grows — every attempt
+      noScale = Math.max(0.4, noScale - 0.08);
+      yesScale = Math.min(2.2, yesScale + 0.12);
+      noBtn.style.transform = `scale(${noScale})`;
+      yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    noBtn.addEventListener('mouseover', dodge);
+    noBtn.addEventListener('click', function (e) { e.preventDefault(); dodge(); });
+    // Touch devices: dodge when tapped
+    noBtn.addEventListener('touchstart', function (e) { e.preventDefault(); dodge(); }, { passive: false });
+
+    /* ---------- "Yes" handler ---------- */
+    yesBtn.addEventListener('click', function () {
+      document.getElementById('ask').style.display = 'none';
+      document.getElementById('result').classList.add('show');
+      launchCelebration();
+    });
+
+    /* ---------- Confetti / hearts burst ---------- */
+    function launchCelebration() {
+      const layer = document.getElementById('celebrate');
+      const emojis = ['💖', '💕', '🎉', '💗', '✨', '🩷', '💝'];
+      const total = 80;
+      for (let i = 0; i < total; i++) {
+        const piece = document.createElement('span');
+        piece.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.fontSize = (16 + Math.random() * 24) + 'px';
+        piece.style.animationDuration = (2.5 + Math.random() * 3) + 's';
+        piece.style.animationDelay = (Math.random() * 1.5) + 's';
+        layer.appendChild(piece);
+        // Clean up after the animation
+        setTimeout(() => piece.remove(), 7000);
+      }
+    }
+  </script>
+</body>
+</html>
